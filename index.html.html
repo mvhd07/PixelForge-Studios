@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelForge Studios | Creative Digital Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4d94;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --text: #333;
+            --text-light: #6c757d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Header Styles - UPDATED FOR CIRCULAR LOGO */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        /* CHANGED: Circular logo */
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            margin-right: 12px;
+            object-fit: contain;
+            border-radius: 50%; /* Makes the logo circular */
+            border: 2px solid var(--primary); /* Optional: adds a border */
+        }
+
+        .company-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section - ORIGINAL BACKGROUND IMAGE RESTORED */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-buttons .btn {
+            margin: 0 10px;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* NEW: Portfolio Gallery Section */
+        .portfolio {
+            background-color: var(--light);
+        }
+
+        .gallery-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: white;
+        }
+
+        .gallery-media {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-media img,
+        .gallery-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            text-align: center;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-dot.active {
+            background-color: var(--primary);
+        }
+
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .gallery-arrow:hover {
+            background: white;
+        }
+
+        .gallery-arrow.prev {
+            left: 10px;
+        }
+
+        .gallery-arrow.next {
+            right: 10px;
+        }
+
+        /* Social Media Panel */
+        .social-panel {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 10px 5px;
+            z-index: 999;
+        }
+
+        .social-panel a {
+            display: block;
+            padding: 10px;
+            color: var(--text-light);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .social-panel a:hover {
+            color: var(--primary);
+        }
+
+        /* Services Page */
+        .services {
+            background-color: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-image {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .service-content {
+            padding: 20px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Departments Section */
+        .departments {
+            background-color: white;
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .department-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .department-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .department-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .department-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .department-card ul {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .department-card ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .department-card ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Team Page - Updated for circular images */
+        .team {
+            background-color: var(--light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image-container {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0 20px;
+        }
+
+        .team-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--light);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-content {
+            padding: 0 20px 30px;
+        }
+
+        .team-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .team-role {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .team-role p {
+            margin: 5px 0;
+        }
+
+        /* Contact Page */
+        .contact {
+            background-color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+
+        .contact-info {
+            background: var(--gradient);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-details p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: white;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gradient);
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                pointer-events: none;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .social-panel {
+                display: none;
+            }
+            
+            .gallery-arrow {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .team-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            /* Mobile adjustment for logo */
+            .logo-img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .company-name {
+                font-size: 1.2rem;
+            }
+            
+            .gallery-media {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section - UPDATED WITH CIRCULAR LOGO -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <!-- ADD YOUR LOGO IMAGE HERE -->
+                <img src="QW.png" alt="PixelForge Studios Logo" class="logo-img">
+                <div>
+                    <div class="company-name">PixelForge Studios</div>
+                    <div class="tagline">Innovate. Create. Elevate.</div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Our Work</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Social Media Panel -->
+    <div class="social-panel">
+        <a href="https://instagram.com/_pixel_forge_studios" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/2349019242929" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:pixelforgestudios205@gmail.com" title="Email"><i class="far fa-envelope"></i></a>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>PixelForge Studios</h1>
+            <p>We are a creative digital solutions team specializing in graphics design, video editing, web development, and AI-powered content creation.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn">Our Services</a>
+                <a href="#contact" class="btn btn-accent">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features">
+        <div class="container">
+            <div class="section-title">
+                <h2>What We Do</h2>
+                <p>We provide comprehensive digital solutions to help your business thrive in the modern digital landscape.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Graphics Design</h3>
+                    <p>Creative designs using Adobe Creative Suite, Canva, and other professional tools to bring your vision to life.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Editing</h3>
+                    <p>Motion graphics, engaging narratives, overlays, and brand testing to create compelling visual stories.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Building responsive websites, landing pages, and web applications using modern technologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Portfolio Gallery Section - EXPANDED WITH 2 MORE IMAGES AND 2 MORE VIDEOS -->
+    <section id="portfolio" class="section portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Work</h2>
+                <p>Check out some of our recent projects and creative work</p>
+            </div>
+            
+            <div class="gallery-container">
+                <button class="gallery-arrow prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="gallery-track">
+                    <!-- Slide 1 - Image -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <img src="PixelforgeStudios.png" alt="Project 1">
+                        </div>
+                        <div class="gallery-caption">Brand Identity Design for PixelForge Studios</div>
+                    </div>
+                    
+                    <!-- Slide 2 - Video -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <video controls poster="images/portfolio/video1-poster.jpg">
+                                <source src="seyi 1.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="gallery-caption">Ads</div>
+                    </div>
+                    
+                    <!-- Slide 3 - Image -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <img src="Studio.png" alt="Project 2">
+                        </div>
+                        <div class="gallery-caption">Logo Design For Pixelforge Studios</div>
+                    </div>
+                    
+                    <!-- Slide 4 - Video -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <video controls poster="images/portfolio/video2-poster.jpg">
+                                <source src="see.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="gallery-caption">Marketing By Pixelforge</div>
+                    </div>
+                    
+                    <!-- Slide 5 - Image -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <img src="Tech Channel Logo in Sky Blue White Purple Bold Style.png" alt="Project 3">
+                        </div>
+                        <div class="gallery-caption">Logo By Pixelforge Studios</div>
+                    </div>
+                    
+                    <!-- Slide 6 - Video -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <video controls poster="images/portfolio/video3-poster.jpg">
+                                <source src="music.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="gallery-caption">Product Demonstration Video</div>
+                    </div>
+                    
+                    <!-- NEW: Slide 7 - Image -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <img src="WhatsApp Image 2025-11-16 at 11.12.21_de112607.jpg" alt="Project 4">
+                        </div>
+                        <div class="gallery-caption">Certificate By Pixelforge Studios</div>
+                    </div>
+                    
+                    <!-- NEW: Slide 8 - Video -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <video controls poster="images/portfolio/video4-poster.jpg">
+                                <source src="MLO.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="gallery-caption">Video Editing By Pixelforge Studios</div>
+                    </div>
+                    
+                    <!-- NEW: Slide 9 - Image -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <img src="Purple and White Modern Tech Company Flyer.png" alt="Project 5">
+                        </div>
+                        <div class="gallery-caption">Flyer By PixelForge Studios</div>
+                    </div>
+                    
+                    <!-- NEW: Slide 10 - Video -->
+                    <div class="gallery-slide">
+                        <div class="gallery-media">
+                            <video controls poster="images/portfolio/video5-poster.jpg">
+                                <source src="MILL.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="gallery-caption">AI Videos By PixelForge Studios</div>
+                    </div>
+                </div>
+                
+                <button class="gallery-arrow next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="gallery-nav">
+                    <div class="gallery-dot active" data-slide="0"></div>
+                    <div class="gallery-dot" data-slide="1"></div>
+                    <div class="gallery-dot" data-slide="2"></div>
+                    <div class="gallery-dot" data-slide="3"></div>
+                    <div class="gallery-dot" data-slide="4"></div>
+                    <div class="gallery-dot" data-slide="5"></div>
+                    <div class="gallery-dot" data-slide="6"></div>
+                    <div class="gallery-dot" data-slide="7"></div>
+                    <div class="gallery-dot" data-slide="8"></div>
+                    <div class="gallery-dot" data-slide="9"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="about" class="section departments">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Departments</h2>
+                <p>Our team is organized into specialized departments to deliver the highest quality services.</p>
+            </div>
+            <div class="departments-grid">
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Creative Studio</h3>
+                    <ul>
+                        <li>Graphics Design</li>
+                        <li>Video Editing</li>
+                    </ul>
+                </div>
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Tech Solutions</h3>
+                    <ul>
+                        <li>Web Development</li>
+                        <li>AI Expertise</li>
+                        <li>Testing & Analysis</li>
+                    </ul>
+                </div>
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Training & Support</h3>
+                    <ul>
+                        <li>IT Training</li>
+                        <li>Microsoft Office Guide</li>
+                    </ul>
+                </div>
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Marketing & Outreach</h3>
+                    <ul>
+                        <li>Social Media Management</li>
+                        <li>Customer Care</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We offer a wide range of digital services to meet all your business needs.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Graphics Design</h3>
+                        <p>Professional designs for logos, flyers, social media content, and marketing materials using Adobe Creative Suite and Canva.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Video Editing</h3>
+                        <p>Motion graphics, engaging narratives, overlays, and brand testing to create compelling visual stories.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Web Development</h3>
+                        <p>Building responsive websites, landing pages, and web applications using HTML, CSS, JavaScript, and modern frameworks.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Project Management</h3>
+                        <p>Coordination and delivery of high-quality services on time, ensuring projects meet all requirements and exceed expectations.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Microsoft Office Made Easy</h3>
+                        <p>Expert guidance on using Microsoft Office tools effectively for business documentation, presentations, and data analysis.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-ad"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Ads & Marketing</h3>
+                        <p>Strategic advertising campaigns and marketing solutions to increase brand visibility and drive business growth.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Portfolio Creation</h3>
+                        <p>Professional portfolio development to showcase your work, skills, and achievements in an impressive digital format.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>AI Video Creation</h3>
+                        <p>Leveraging artificial intelligence to create, manipulate, and enhance video content for various applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Page with Circular Images - UPDATED WITH IMRAN RABIU BULBULA -->
+    <section id="team" class="section team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Team</h2>
+                <p>Meet the talented professionals behind PixelForge Studios.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="mv.jpg" alt="Muhammad Abubakar Alhassan">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Muhammad Abubakar Alhassan</h3>
+                        <div class="team-role">
+                            <p>Project Manager</p>
+                            <p>Head Training And Support Departments</p>
+                        </div>
+                        <p>Leads teams and projects while overseeing training and support functions to ensure efficiency and successful outcomes.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="ww.jpg" alt="Ahmad Shuaibu Danbaba">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Ahmad Shuaibu Danbaba</h3>
+                        <div class="team-role">
+                            <p>Head Tech Studios</p>
+                            <p>Web Developer</p>
+                        </div>
+                        <p>Leads tech studio operations while developing and maintaining web solutions.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="ym.jpg" alt="Yusuf Mukhtar">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Yusuf Mukhtar</h3>
+                        <div class="team-role">
+                            <p>Head Marketing And Outreach</p>
+                            <p>Social Media Manager</p>
+                        </div>
+                        <p>Leads marketing and outreach efforts while managing social media strategy.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="mtw.jpg" alt="Muhammad Shehu">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Muhammad Shehu</h3>
+                        <div class="team-role">
+                            <p>Head Creative Studios</p>
+                            <p>Graphics Designer</p>
+                        </div>
+                        <p>Leads creative studio operations while designing graphics and visual content.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="ABDUSS.jpg" alt="Abdussalam S Lawan">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Abdussalam S Lawan</h3>
+                        <div class="team-role">
+                            <p>Graphics Designer</p>
+                            <p>Video Editor</p>
+                        </div>
+                        <p>Designs graphics and edits videos to deliver engaging visual content.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="MUFTY.jpg" alt="Ismail Saleh Ismail">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Ismail Saleh Ismail</h3>
+                        <div class="team-role">
+                            <p>AI User Expert</p>
+                            <p>Video Editor</p>
+                        </div>
+                        <p>Uses AI technologies to enhance video production and editing workflows.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="gu.jpg" alt="Abdulqudus Yusuf">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Abdulqudus Yusuf</h3>
+                        <div class="team-role">
+                            <p>Marketing And Outreach</p>
+                            <p>Tester/Analyst</p>
+                        </div>
+                        <p>Manages marketing and outreach while testing and analyzing campaigns for impact.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="amd.jpg" alt="Ahmad Yunusa Sulaiman">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Ahmad Yunusa Sulaiman</h3>
+                        <div class="team-role">
+                            <p>AI User Expert</p>
+                            <p>IT Trainer</p>
+                        </div>
+                        <p>Delivers IT training using AI tools for maximum impact.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="imamu.jpg" alt="Abubakar Sa'ad Imam">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Abubakar Sa'ad Imam</h3>
+                        <div class="team-role">
+                            <p>Video Editor</p>
+                        </div>
+                        <p>Creates and edits engaging video content.</p>
+                    </div>
+                </div>
+                <!-- Team Member: Aminu Jafiya -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="aminu.jpg" alt="Aminu Jafiya">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Aminu Jafiya</h3>
+                        <div class="team-role">
+                            <p>Content Creator</p>
+                            <p>Creative Writer</p>
+                        </div>
+                        <p>Creates compelling content and writes engaging narratives for various media platforms.</p>
+                    </div>
+                </div>
+                <!-- Team Member: Sulaiman Musa Sulaiman -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="sule.jpg" alt="Sulaiman Musa Sulaiman">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Sulaiman Musa Sulaiman</h3>
+                        <div class="team-role">
+                            <p>Microsoft Office Guide</p>
+                            <p>IT Support Specialist</p>
+                        </div>
+                        <p>Provides expert guidance on Microsoft Office applications and IT support solutions.</p>
+                    </div>
+                </div>
+                <!-- NEW TEAM MEMBER: Imran Rabiu Bulbula -->
+                <div class="team-card">
+                    <div class="team-image-container">
+                        <div class="team-image">
+                            <img src="bul.jpg" alt="Imran Rabiu Bulbula">
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3>Imran Rabiu Bulbula</h3>
+                        <div class="team-role">
+                            <p>Graphics Design</p>
+                    
+                        </div>
+                        <p>Expert In Creating Graphics Desgin With AI.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us to discuss your project requirements.</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h2>Send us a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope"></i> pixelforgestudios205@gmail.com</p>
+                        <p><i class="fab fa-whatsapp"></i> +234 901 924 2929</p>
+                        <p><i class="fab fa-whatsapp"></i> +234 706 901 7255</p>
+                        <p><i class="fab fa-instagram"></i> _pixel_forge_studios</p>
+                    </div>
+                    
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://instagram.com/_pixel_forge_studios"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/2349019242929"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:pixelforgestudios205@gmail.com"><i class="far fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PixelForge Studios</h3>
+                    <p>Your trusted partner for creative digital solutions. We innovate, create, and elevate your digital presence.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Our Work</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#services">Graphics Design</a></li>
+                        <li><a href="#services">Video Editing</a></li>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="far fa-envelope"></i> pixelforgestudios205@gmail.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +234 901 924 2929</li>
+                        <li><i class="fab fa-instagram"></i> @_pixel_forge_studios</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PixelForge Studios. All rights reserved. | #TeamworkMakesTheDreamWork</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav').classList.remove('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '5px 0';
+                header.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // NEW: Portfolio Gallery Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.querySelector('.gallery-track');
+            const slides = Array.from(track.children);
+            const nextButton = document.querySelector('.gallery-arrow.next');
+            const prevButton = document.querySelector('.gallery-arrow.prev');
+            const dotsNav = document.querySelector('.gallery-nav');
+            const dots = Array.from(dotsNav.children);
+            
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            
+            // Arrange slides next to each other
+            const setSlidePosition = (slide, index) => {
+                slide.style.left = slideWidth * index + 'px';
+            };
+            slides.forEach(setSlidePosition);
+            
+            const moveToSlide = (track, currentSlide, targetSlide) => {
+                track.style.transform = 'translateX(-' + targetSlide.style.left + ')';
+                currentSlide.classList.remove('current-slide');
+                targetSlide.classList.add('current-slide');
+            };
+            
+            const updateDots = (currentDot, targetDot) => {
+                currentDot.classList.remove('active');
+                targetDot.classList.add('active');
+            };
+            
+            const hideShowArrows = (slides, prevButton, nextButton, targetIndex) => {
+                if (targetIndex === 0) {
+                    prevButton.style.display = 'none';
+                    nextButton.style.display = 'flex';
+                } else if (targetIndex === slides.length - 1) {
+                    prevButton.style.display = 'flex';
+                    nextButton.style.display = 'none';
+                } else {
+                    prevButton.style.display = 'flex';
+                    nextButton.style.display = 'flex';
+                }
+            };
+            
+            // When I click left, move slides to the left
+            prevButton.addEventListener('click', e => {
+                const currentSlide = track.querySelector('.current-slide');
+                const prevSlide = currentSlide.previousElementSibling;
+                const currentDot = dotsNav.querySelector('.active');
+                const prevDot = currentDot.previousElementSibling;
+                const prevIndex = slides.findIndex(slide => slide === prevSlide);
+                
+                moveToSlide(track, currentSlide, prevSlide);
+                updateDots(currentDot, prevDot);
+                hideShowArrows(slides, prevButton, nextButton, prevIndex);
+            });
+            
+            // When I click right, move slides to the right
+            nextButton.addEventListener('click', e => {
+                const currentSlide = track.querySelector('.current-slide');
+                const nextSlide = currentSlide.nextElementSibling;
+                const currentDot = dotsNav.querySelector('.active');
+                const nextDot = currentDot.nextElementSibling;
+                const nextIndex = slides.findIndex(slide => slide === nextSlide);
+                
+                moveToSlide(track, currentSlide, nextSlide);
+                updateDots(currentDot, nextDot);
+                hideShowArrows(slides, prevButton, nextButton, nextIndex);
+            });
+            
+            // When I click the nav indicators, move to that slide
+            dotsNav.addEventListener('click', e => {
+                // What indicator was clicked on?
+                const targetDot = e.target.closest('.gallery-dot');
+                
+                if (!targetDot) return;
+                
+                const currentSlide = track.querySelector('.current-slide');
+                const currentDot = dotsNav.querySelector('.active');
+                const targetIndex = dots.findIndex(dot => dot === targetDot);
+                const targetSlide = slides[targetIndex];
+                
+                moveToSlide(track, currentSlide, targetSlide);
+                updateDots(currentDot, targetDot);
+                hideShowArrows(slides, prevButton, nextButton, targetIndex);
+            });
+            
+            // Initialize first slide
+            slides[0].classList.add('current-slide');
+            hideShowArrows(slides, prevButton, nextButton, 0);
+        });
+    </script>
+</body>
+</html>
